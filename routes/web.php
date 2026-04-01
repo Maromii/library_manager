@@ -31,7 +31,8 @@ Route::middleware('auth')->group(function () {
     // 貸出履歴ページ
     Route::get("/library/history", [LibraryController::class, "history"]);
     Route::get("/library/{id}", [LibraryController::class, "show"]);
-    
+    // レビュー投稿
+    Route::post("/library/{id}/review", [LibraryController::class, "storeReview"]);
 });
 
 require __DIR__.'/auth.php';

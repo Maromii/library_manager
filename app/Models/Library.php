@@ -12,4 +12,9 @@ class Library extends Model
     {
         return $this->hasMany(Log::class);
     }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

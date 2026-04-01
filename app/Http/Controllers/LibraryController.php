@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Library;
+use App\Models\Review;
 use App\Models\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -41,7 +42,7 @@ class LibraryController extends Controller
     public function index()
     {
         // 1. 本の一覧を取得
-        $libraries = Library::all();
+        $libraries = Library::withAvg('reviews', 'rating')->get();
         
         // 2. ★超重要：いまログインしているユーザー情報を取得して変数に入れる
         $user = Auth::user();
@@ -78,13 +79,30 @@ class LibraryController extends Controller
 
     public function show($id)
     {
-        // IDを元にデータベースから一冊だけ取得
-        $library = Library::findOrFail($id);
+        // レビューとその投稿者も一緒に取得
+        $library = Library::with('reviews.user')->withAvg('reviews', 'rating')->findOrFail($id);
         
         // ログインユーザーを取得
         $user = Auth::user();
         
         // 詳細画面のビューにデータを渡す
         return view('library.show', compact('library', 'user'));
+    }
+
+    public function storeReview(Request $request, $id)
+    {
+        $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'nullable|string',
+        ]);
+
+        Review::create([
+            'library_id' => $id,
+            'user_id' => Auth::id(),
+            'rating' => $request->rating,
+            'comment' => $request->comment,
+        ]);
+
+        return redirect()->back()->with('success', 'レビューを投稿しました');
     }
 }
