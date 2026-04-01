@@ -30,6 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::post("/library/return", [LibraryController::class, "returnBook"]);
     // 貸出履歴ページ
     Route::get("/library/history", [LibraryController::class, "history"]);
+    Route::get("/library/{id}", [LibraryController::class, "show"]);
+    
 });
 
 require __DIR__.'/auth.php';

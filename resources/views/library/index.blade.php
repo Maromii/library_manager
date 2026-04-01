@@ -22,14 +22,30 @@
                         <table class="table table-hover">
                             <thead>
                                 <th>ID</th>
+                                <th>Image</th>
                                 <th>Title</th>
+                                <th>Author</th>
+                                <th>Publisher</th>
                                 <th></th>
                             </thead>
                             <tbody>
                                 @foreach ($libraries as $library)
                                     <tr>
                                         <td>{{ $library->id }}</td>
-                                        <td>{{ $library->name }}</td>
+                                        <td>
+                                            @if($library->image_url)
+                                                <img src="{{ $library->image_url }}" alt="" style="width: 50px; height: auto; border-radius: 2px;">
+                                            @else
+                                                <div style="width: 50px; height: 70px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">No Image</div>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <a href="{{ url('/library/' . $library->id) }}" class="text-blue-600 hover:underline">
+                                                {{ $library->name }}
+                                            </a>
+                                        </td>
+                                        <td>{{ $library->author }}</td>
+                                        <td>{{ $library->publisher }}</td>
                                         @if ($library->user_id === 0)
                                             <td>
                                                 <a class="btn btn-info" href="{{ url('library/borrow/'. $library->id) }}">borrow</a>

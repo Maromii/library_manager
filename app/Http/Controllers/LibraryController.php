@@ -75,4 +75,16 @@ class LibraryController extends Controller
 
         return view("library.borrowHistory", ["logs" => $logs]);
     }
+
+    public function show($id)
+    {
+        // IDを元にデータベースから一冊だけ取得
+        $library = Library::findOrFail($id);
+        
+        // ログインユーザーを取得
+        $user = Auth::user();
+        
+        // 詳細画面のビューにデータを渡す
+        return view('library.show', compact('library', 'user'));
+    }
 }
