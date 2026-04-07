@@ -1,0 +1,45 @@
+/* 共通設定 */
+.text-large { font-size: 1.8rem; }
+.text-xlarge { font-size: 2.0rem; }
+.text-huge { font-size: 3.5rem; font-weight: bold; }
+.text-rating { color: #f39c12; }
+.text-muted-small { color: #999; font-size: 1.5rem; }
+
+/* Book List (index.blade.php) */
+.book-table th { font-size: 1.8rem; }
+.book-image-thumb { 
+    width: 80px !important; /* 以前のサイズに戻して固定 */
+    height: 110px !important; /* 縦横比を維持しつつ高さを固定 */
+    object-fit: contain; /* 画像全体を表示し、はみ出さないようにする */
+    background-color: #f9f9f9; /* 余白ができた場合に備えて薄い背景色を追加 */
+    border-radius: 4px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+    display: block;
+}
+.no-image-thumb { 
+    width: 80px; 
+    height: 110px; 
+    background: #eee; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 10px; 
+    color: #999; 
+    border-radius: 4px; 
+}
+
+/* 等間隔にするためパディングの偏りを削除し、レビューの改行のみ防ぐ */
+.col-review { white-space: nowrap; }
+
+.btn-table { padding: 8px 20px !important; font-size: 1.2rem !important; }
+
+/* Book Details (show.blade.php) */
+.book-detail-container { display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.book-detail-image { max-width: 300px; height: auto; border: 1px solid #ddd; padding: 5px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.book-info-list { list-style: none; padding: 0; font-size: 2.0rem; line-height: 2; }
+.btn-standard { padding: 10px 30px; font-size: 1.6rem; }
+.description-box { padding: 20px; background-color: #fcfcfc; border: 1px solid #eee; border-radius: 8px; }
+.description-title { font-weight: bold; color: #666; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+.description-content { white-space: pre-wrap; color: #333; line-height: 1.6; }
+.review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+.review-form-container { margin-top: 40px; background: #f9f9f9; padding: 20px; border-radius: 8px; }

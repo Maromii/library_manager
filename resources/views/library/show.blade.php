@@ -16,16 +16,16 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="content">
-                        <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 30px;">
+                        <div class="book-detail-container">
                             @if($library->image_url)
                                 <div style="flex-shrink: 0;">
-                                    <img src="{{ $library->image_url }}" alt="" style="max-width: 300px; height: auto; border: 1px solid #ddd; padding: 5px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                    <img src="{{ $library->image_url }}" alt="" class="book-detail-image">
                                 </div>
                             @endif
                             <div style="flex: 1; min-width: 300px;">
-                                <h3 style="margin-top: 30px; font-weight: bold; font-size: 3.5rem;">{{ $library->name }}</h3>
-                                <div style="margin-top: 5px; margin-bottom: 5px;">
-                                    <span style="color: #f39c12; font-size: 1.8rem;">
+                                <h3 class="text-huge" style="margin-top: 30px; margin-bottom: 0;">{{ $library->name }}</h3>
+                                <div style="margin-top: 0; margin-bottom: 5px;">
+                                    <span class="text-rating text-large">
                                         @php $avgRating = round($library->reviews_avg_rating ?? 0); @endphp
                                         {{ str_repeat('★', $avgRating) }}{{ str_repeat('☆', 5 - $avgRating) }}
                                     </span>
@@ -35,29 +35,29 @@
                                 </div>
                                 <p class="text-muted" style="margin-bottom: 20px; font-size: 1.2rem;">ID: {{ $library->id }}</p>
 
-                                <ul style="list-style: none; padding: 0; font-size: 2.0rem; line-height: 2;">
+                                <ul class="book-info-list">
                                     <li><strong>著者:</strong> {{ $library->author }}</li>
                                     <li><strong>出版社:</strong> {{ $library->publisher }}</li>
                                 </ul>
                                 <div style="margin-top: 25px;">
                                     @if ($library->user_id === 0)
-                                        <a class="btn btn-info btn-fill" href="{{ url('library/borrow/'. $library->id) }}" style="font-size: 1.6rem; padding: 10px 30px;">borrow</a>
+                                        <a class="btn btn-info btn-fill btn-standard" href="{{ url('library/borrow/'. $library->id) }}">borrow</a>
                                     @elseif ($library->user_id === $user->id)
                                         <form action="{{ url('library/return') }}" method="post" style="display: inline;">
                                             @csrf
-                                            <input type="submit" class="btn btn-danger btn-fill" value="return" style="font-size: 1.6rem; padding: 10px 30px;">
+                                            <input type="submit" class="btn btn-danger btn-fill btn-standard" value="return">
                                             <input type="hidden" name="id" value="{{ $library->id }}">
                                         </form>
                                     @else
-                                        <button class="btn btn-success btn-fill" type="button" disabled style="font-size: 1.6rem; padding: 10px 30px;">borrowing</button>
+                                        <button class="btn btn-success btn-fill btn-standard" type="button" disabled>borrowing</button>
                                     @endif
                                 </div>
                             </div>
                         </div>
 
-                        <div class="footer" style="padding: 20px; background-color: #fcfcfc; border: 1px solid #eee; border-radius: 8px;">
-                            <h5 style="font-weight: bold; color: #666; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">本の説明・紹介</h5>
-                            <p style="white-space: pre-wrap; color: #333; line-height: 1.6;">{{ $library->description }}</p>
+                        <div class="footer description-box">
+                            <h5 class="description-title">本の説明・紹介</h5>
+                            <p class="description-content">{{ $library->description }}</p>
                         </div>
 
                         <hr>
@@ -67,10 +67,10 @@
                             <h5 style="font-weight: bold; margin-bottom: 20px;"><i class="ti-comment-alt"></i> カスタマーレビュー</h5>
                             
                             @forelse($library->reviews as $review)
-                                <div style="border-bottom: 1px solid #eee; padding: 15px 0;">
+                                <div class="review-item">
                                     <div style="display: flex; justify-content: space-between;">
                                         <strong style="color: #555;">{{ $review->user->name }}</strong>
-                                        <span style="color: #f39c12; font-size: 1.1rem;">
+                                        <span class="text-rating" style="font-size: 1.1rem;">
                                             {{ str_repeat('★', $review->rating) }}{{ str_repeat('☆', 5 - $review->rating) }}
                                         </span>
                                     </div>
@@ -83,7 +83,7 @@
                         </div>
 
                         <!-- レビュー投稿フォーム -->
-                        <div class="review-form" style="margin-top: 40px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+                        <div class="review-form review-form-container">
                             <h5 style="font-weight: bold; margin-bottom: 15px;">この本を評価する</h5>
                             <form action="{{ url('/library/' . $library->id . '/review') }}" method="POST">
                                 @csrf
